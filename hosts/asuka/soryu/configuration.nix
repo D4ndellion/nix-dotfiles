@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
 #      ./wack.nix
       ./ollama.nix
+      ./ai-container.nix
       ../../common/builder.nix
     ];
 
