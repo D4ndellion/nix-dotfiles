@@ -35,6 +35,8 @@
     };
   };
 
+  hardware.bluetooth.enable = true;
+
   boot.extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
