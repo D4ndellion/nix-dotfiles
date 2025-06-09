@@ -147,11 +147,12 @@ in
     gtk = {
       enable = true;
       theme = {
-        package = pkgs.breeze-gtk;
+        # package = pkgs.breeze-gtk;
+        package = pkgs.kdePackages.breeze-gtk;
         name = "Breeze";
       };
       iconTheme = {
-        package = pkgs.breeze-icons;
+        package = pkgs.kdePackages.breeze-icons;
         name = "breeze";
       };
     };
@@ -181,8 +182,8 @@ in
 
       pkgs.source-code-pro
 
-      pkgs.breeze-qt5
-      pkgs.breeze-icons
+      pkgs.kdePackages.breeze-gtk
+      pkgs.kdePackages.breeze-icons
     ];
   };
 }

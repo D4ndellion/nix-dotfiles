@@ -116,12 +116,7 @@
   networking.firewall.allowedUDPPorts = [ config.services.murmur.port ];
 
 
-
-  # Enable CUPS to print documents.
-  # services.printing.enable = true;
-
-
-  security.rtkit.enable = true;
+  security.rtkit.enable = false; # Enable again when mumble is fixed
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -166,10 +161,17 @@
   services.xserver.xkb.layout = "no";
   # services.xserver.xkbOptions = "eurosign:e";
 
+  i18n = {
+    defaultLocale = "nb_NO.UTF-8";
+    extraLocales = [ "en_US.UTF-8/UTF-8" "nn_NO.UTF-8/UTF-8" ];
+    extraLocaleSettings = {
+      LC_COLLATE = "nb_NO.UTF-8";
+      LC_MESSAGES = "en_US.UTF-8";
+    };
+  };
+
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.videoDrivers = ["amdgpu"];
-
-
 
   programs.zsh.enable = true;
 
@@ -179,8 +181,6 @@
 
 
 #  networking.nameservers = lib.mkForce [ "192.168.0.25" ];
-
-
 
 #  services.ipfs.enable = true;
 #  services.ipfs.gatewayAddress = "/ip4/127.0.0.1/tcp/5002";
@@ -206,5 +206,4 @@
   # servers. You should change this only after NixOS release notes say you
   # should.
   system.stateVersion = "24.11"; # Did you read the comment?
-
 }

@@ -92,13 +92,13 @@ in
       sxiv
       eog
 
-      dolphin
+      kdePackages.dolphin
       plasma5Packages.dolphin-plugins
-      ffmpegthumbs
+      kdePackages.ffmpegthumbs
       plasma5Packages.kdegraphics-thumbnailers
       plasma5Packages.kio
       plasma5Packages.kio-extras
-      konsole # https://bugs.kde.org/show_bug.cgi?id=407990 reeee
+      kdePackages.konsole # https://bugs.kde.org/show_bug.cgi?id=407990 reeee
 
       gedit
 
@@ -111,7 +111,7 @@ in
       libreoffice
       thunderbird
 
-      kdenlive
+      kdePackages.kdenlive
       frei0r
       audacity
       # inkscape
@@ -336,7 +336,7 @@ in
 
     home.sessionVariables = {
       EDITOR = "hx";
-      GRZEGORZ_DEFAULT_API_BASE = "https://georg.pvv.ntnu.no/api";
+      GRZEGORZ_DEFAULT_API_BASE = "https://georg-backend.pvv.ntnu.no/api";
       OLLAMA_HOST="100.64.0.19";
     };
 
