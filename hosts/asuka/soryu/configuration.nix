@@ -35,6 +35,22 @@
     };
   };
 
+  boot.kernelParams = [ "ip=dhcp" ];
+  boot.initrd.availableKernelModules = [ "r8169" ];
+  boot.initrd.network.enable = true;
+  boot.initrd.network.ssh = {
+    enable = true;
+    port = 22;
+    authorizedKeys = [
+      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCp8iMOx3eTiG5AmDh2KjKcigf7xdRKn9M7iZQ4RqP0np0UN2NUbu+VAMJmkWFyi3JpxmLuhszU0F1xY+3qM3ARduy1cs89B/bBE85xlOeYhcYVmpcgPR5xduS+TuHTBzFAgp+IU7/lgxdjcJ3PH4K0ruGRcX1xrytmk/vdY8IeSk3GVWDRrRbH6brO4cCCFjX0zJ7G6hBQueTPQoOy3jrUvgpRkzZY4ZCuljXtxbuX5X/2qWAkp8ca0iTQ5FzNA5JUyj+DWeEzjIEz6GrckOdV2LjWpT9+CtOqoPZOUudE1J9mJk4snNlMQjE06It7Kr50bpwoPqnxjo7ZjlHFLezl"
+    ];
+    hostKeys = [
+      "/etc/secrets/initrd/ssh_host_rsa_key"
+      "/etc/secrets/initrd/ssh_host_ed25519_key"
+    ];
+    shell = "/bin/cryptsetup-askpass";
+  };
+
   hardware.bluetooth.enable = true;
 
   boot.extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
@@ -119,6 +135,7 @@
   security.rtkit.enable = false; # Enable again when mumble is fixed
   services.pipewire = {
     enable = true;
+    extraLv2Packages = [ pkgs.rnnoise-plugin.lv2 ];
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;

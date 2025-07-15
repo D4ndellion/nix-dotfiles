@@ -1,7 +1,25 @@
 {pkgs, config, lib, ...}:
 let
   cfg = config.profiles.audio;
-  audio-plugins = pkgs.symlinkJoin { name = "audio-plugins"; paths = [ pkgs.lsp-plugins pkgs.speech-denoiser ];};
+  # audio-plugins = pkgs.symlinkJoin {
+  #   name = "audio-plugins";
+  #   stripPrefix = "/lib";
+  #   paths = [
+  #     pkgs.lsp-plugins
+  #     pkgs.rnnoise-plugin
+  #   ];
+  # };
+  audio-plugins = pkgs.buildEnv {
+    name = "audio-plugins";
+    paths = [
+      pkgs.lsp-plugins
+      # pkgs.calf
+      # pkgs.tal-plugins
+      pkgs.rnnoise-plugin
+    ];
+    # pathsToLink = [ "/lib/lv2" "/lib/ladspa" "/lib/clap" "/lib/vst" "/lib/vst3" ];
+  };
+
 in
 {
   options.profiles.audio = {

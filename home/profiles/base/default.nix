@@ -81,7 +81,7 @@ in
       eza
       ripgrep
 
-      gregctl
+      # gregctl
 #      wack
 #
       unstable.ollama
@@ -336,7 +336,7 @@ in
 
     home.sessionVariables = {
       EDITOR = "hx";
-      GRZEGORZ_DEFAULT_API_BASE = "https://georg-backend.pvv.ntnu.no/api";
+      GRZEGORZ_DEFAULT_API_BASE = "https://georg-backend.pvv.ntnu.no/api/";
       OLLAMA_HOST="100.64.0.19";
     };
 
