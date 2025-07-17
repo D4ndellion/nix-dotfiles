@@ -62,6 +62,8 @@
   boot.extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  services.fwupd.enable = true;
+
   #  programs.adb.enable = true;
 
   systemd.enableEmergencyMode = false;
