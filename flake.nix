@@ -90,16 +90,6 @@
           inherit inputs;
         };
         modules = [
-          ./hosts/ayanami/configuration.nix
-          nixos-hardware.nixosModules.lenovo-thinkpad-l480
-        ];
-      };
-      ayanami-new = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {
-          inherit inputs;
-        };
-        modules = [
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = false;
@@ -110,7 +100,8 @@
             };
           }
 
-          ./hosts/ayanami-new/configuration.nix
+          ./hosts/ayanami/configuration.nix
+          nixos-hardware.nixosModules.lenovo-thinkpad-p14s-amd-gen2
         ];
       };
       soryu-old = nixpkgs.lib.nixosSystem {
