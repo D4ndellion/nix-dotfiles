@@ -93,11 +93,11 @@ in
       eog
 
       kdePackages.dolphin
-      plasma5Packages.dolphin-plugins
+      kdePackages.dolphin-plugins
       kdePackages.ffmpegthumbs
-      plasma5Packages.kdegraphics-thumbnailers
-      plasma5Packages.kio
-      plasma5Packages.kio-extras
+      kdePackages.kdegraphics-thumbnailers
+      kdePackages.kio
+      kdePackages.kio-extras
       kdePackages.konsole # https://bugs.kde.org/show_bug.cgi?id=407990 reeee
 
       gedit
